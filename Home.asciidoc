@@ -1,0 +1,690 @@
+【tail】
+        tail-f/OSM/log/cur_debug/messages      # 监控messages文件尾部内容，默认10行
+        tail-n 20/OSM/log/cur_debug/messages   # 显示文件messeages最后20行
+        tail-n+10 2015.log                     # 从第10行开始显示2015.log文件的内容
+        【mkdir】
+        mkdir emptydir                  # 创建空目录文件
+        mkdir dir1 dir2 dir3 dir4       # 同时创建多个目录
+        mkdir-m 770 download           # 权限设置为u,g可读、写、执行，others无权访问
+        mkdir-p dir1/dir2/dir3         # 递归创建多个目录，若dir1不存在，必须加-p参数
+        mkdir-p/root/dir1/dir2/dir3   # 上例以相对路径，本例以绝对路径来创建目录
+        mkdir-m=r--dir1               # 创建并设置主，组，其他用户只只有读权限的目录
+        【rm】
+        rm-i file      # 在删除file文件时，先确认
+        rm-f*.c       # 强制删除所有后缀为.c的文件
+        rm-rf/test    # 强制递归删除/test目录下的所有子目录及文件
+        【mv】
+        mv 2014.log 2015.log                  # 文件重命名，也是最常用的,最好加i参数
+        mv-t/tmp 2013.log 2014.log 2015.log  # 将三个文件移动到/tmp，注意目标文件放前面
+        mv-v 2013.log 2014.log 2015.log/tmp  # 效果同上,显示详细执行过程
+        mv dir1 dir2             # 若dir2不存在，则将dir1命名；若已存在，则dir1下文件移动到dir2中
+        mv-b file1 file2          # 若file2存在，在改名前会先备份，备份的文件名为file2~
+        mv-u file1 file2            # file1比file2新则更新，否则更新失败
+        【cp】
+        cp~/.bash_history/tmp/history    # 拷贝文件到/tmp目录下，并重命名
+        cp/etc/file1/etc/file2/etc/file3.  #  多文件拷贝文件到当前目录
+        cp-r/etc/tmp                   # 递归复制
+        cp-a/var/log/wtmp wtmp_1       # 拷贝wtmp文件到本地，并保留所有属性
+        cp-s wtmp wtmp_slink             # 对wtmp文件建一个快捷方式
+        cp-l wtmp wtmp_hlink             #  建硬连接文件
+        cp-i/etc/passwd passwd          # 源文件存在，拷贝之前会先询问
+        cp-u~/.bashrc/tmp/bashrc     # 目标文件比源文件旧才更新，常用于shell脚本
+        【scp】
+        scp/home/permitdir/A.tgz admin@129.7.230.74:/home/permitdir/  #本地文件拷贝到远端
+        scp-r admin@129.7.230.74:/home/permitdir/ /tmp/    # 远端文件拷贝到本端
+        【chown】
+        chown-v admin install.log            # 将该文件的拥有者更改为admin
+        chown:qq/home/qq                 # 将qq目录的组更改为qq组
+        chown-R www:www/home/www/*   # 第一个www表示拥有者，第二个表示群组
+ 【chmod】
+chmod +x /script/*.sh           # 设置所有脚本具备可执行的权限
+chmod a+x file                  # 将file文件设置为都可读的权限
+chmod ug+w, o-w file1 file2     # 设置文件拥有者，群组可写权限，其他人不可写权限
+chmod 771 file                  # 用数字的方式来设置权限
+chmod ug=rwx, o=x file          # 和上面的效果一致
+chmod -R a+r *                  # 当前目录下的所有子目录与文件可供任何人读取
+chmod a-x file                   #  收回任何用户对file的执行权限
+chmod 4777 file                 # 设置用户ID，给属主，组，其他用户分配读、写和执行权限
+ 【sed】
+sed '/test/r file' example               # file里的内容被读进来，显示在与test匹配的行后面
+sed 's/test/mytest/g' example          # 在整行范围内把test替换为mytest
+ sed -n 's/^test/mytest/p' example      # 只打印那些行开头的test被替换成mytest的行
+sed 's/^Hi,/& Tom/' example           # 所有以Hi,开头的行都会被替换成Hi, Tom
+ sed '2d' file          # 删除file文件的第二行
+sed '2,$d' file        # 删除file文件从第二行到末尾的所有行
+sed '$d' file         # 删除file文件的最后一行
+sed '/test/d' file     # 删除file文件包含“test”的行
+sed -n '/test/,/check/p' example   # 打印test和check之间的行
+sed -n '5,/^test/p' example       # 打印从第五行开始到第一个包含以test开始的行之间的所有行
+sed -e '1,5d' -e 's/test/check/' example   #第一条命令删除1至5行，第二条命令用check替换test
+ sed -n '/test/w file' example   #在example中所有包含test的行都被写入file里
+sed '/test/a\insert' sed.txt  #在匹配test行后面增加一行insert
+ sed '/test/i\insert' sed.txt  #在匹配test行前面增加一行insert
+ sed '1,10y/abcde/ABCDE/' example  # 把1到10行内所有abcde转变为大写，注意，正则表达式元字符不能使用这个命令
+sed '/test/{ n; s/aa/bb/; }' example   #如果test被匹配，则移动到匹配行的下一行，替换这一行的aa，变为bb，并打印该行，然后继续
+sed -e '/test/h' -e '$G' example  # 任何包含test的行都被复制并追加到该文件的末尾
+sed -e '/test/h' -e '/check/x' example    # 把包含test与check的行互换
+ 【vi】进入编辑模式
+i，I      i：在光标所在处插入，I：行首插入
+a，A      a：从光标所在处下一字符插入， A：行尾插入
+o，O      o：从光标所在行的下一行插入新行  O：上一行插入新行
+ctrl+f    屏幕向下翻一页
+ctrl+b    屏幕向上翻一页
+0         移动到这一行的最前面字符处
+$         移动到这一行的最后面字符处
+G      移动到这个文档的最后一行
+10G       移动到这个文档的第十行
+gg        移动到这个文档的第一行，相当于1G
+ 10<enter> 光标向下移动十行
+/word     向光标之下寻找名为word的字符串
+ ？word    向光标之上寻找名为word的字符串
+n，N      n：重复前一个搜寻动作，N：反向进行前一个搜寻动作
+:10,20s/Tom/Jerry/g   在10至20行寻找Tom，并用Jerry替代
+:1,$s/Tom/Jerry/g     在第1行至最后一行寻找Tom，并用Jerry替代
+:1,$s/Tom/Jerry/gc    作用同上，取代前提示
+x，X      x：向后删除一个字符，X：向前删除一个字符
+10x       连续向后删除10个字符
+dd        删除光标所在的行
+10dd      删除光标向下的10行
+yy        复制光标所在的行
+10yy      复制光标所在向下10行
+p，P      p：将复制的内容向下粘贴，P：将复制的内容向上粘贴
+u         复原前一个动作
+ctrl+r    重复前一个动作
+:w        保存数据到文件中
+:q      离开vi/vim
+ :q!       强制离开，不保存修改
+:wq       保存离开
+:wq!      强制保存离开
+:set nu   显示行号
+:set nonu 取消行号
+:set autoindent 设置自动缩排，noautoindent为取消自动缩排
+:syntac (on|off) 根据语法显示颜色
+ 【cd】
+cd ..                # 返回上一层工作目录
+cd ~                # 返回当前用户的家目录, 等价于cd $HOME
+ cd                  # 也是返回当前用户的家目录，只是不带任何参数
+cd /var/spool/mail   # 切换工作目录到...
+cd ../../              # 进入上两层目录
+cd ../cur_debug/     # 切换到同级目录
+cd ~root            # 切换到root账号的家目录
+cd -                 # 切换到前一次工作目录
+ 【df】
+df -h              # 以可读的方式来显示文件系统的磁盘使用情况
+df --total -ah      # 显示最后输出各列的合计,-a会显示虚拟文件系统，其大小为0
+ df -t ext3 -t ext4   # 显示指定类型的磁盘的使用情况
+df -Th -x tmpfs     # 列出文件系统的类型，并排除tmpfs
+【ls】
+ls /bin        # 列出bin目录下所有子目录
+ll -h | less     # 分页方式详细列出了文件文件信息，ll相当于ls -l
+ ls -ltr *.sh     # 列出当前目录下所有的.sh文件，越新的排越后面
+ls -lR  /bin   # 列出bin目录下所有子目录及文件的详细信息
+ls -AF        # 列出当前目录下所有文件及目录，目录名称后加/，文件名后加*
+ls -l * | grep "^-" | wc -l  # 计算当前目录下的文件数量
+ls -lart                  # 按修改时间升序，并逆序排列
+ls -lact                  # 按创建时间升序，并逆序排列
+ls -lau                  # 按访问时间升序
+$ find . name *.sh | xargs ls - lart  # 查到后按访问时间升序排列
+$ ls --hide=*.py                 # 不列出.py结尾的文件，隐藏起来了
+$ ls -Slr                         # 按照文件大小反向输出文件
+$ ls -m                          # 所有文件名以逗号隔开，填满整行行宽，导成csv文件有用
+$ ls -l /bin | grep "^d"           # 列出子目录的详细情况
+$ ls -F /bin | grep /$              # 列出/bin目录下的子目录
+$ find $PWD | xargs ls -ld         # 递归列出当前目录下的所有文件的绝对路径
+$ find $PWD -maxdepth 1 | xargs ls -ld # 区别上例，对目录不递归
+$ ls -tl --time-style=full-iso            # 指定文件时间输出格式
+ 【pwd】
+pwd           # 不加参数，最常用用法，显示完整工作目录路径
+pwd -P        # 显示真实目录路径，而非连接路径 
+pwd -L        # 若有连接路径，则显示连接路径
+ 【mount】
+mount -a                               # 挂载所有在/etc/fstab, /etc/mtab两个配置中的内容
+mount -o remount,rw /dev/sda1         # 重新加载/dev/sda1为可读写权限
+mount -o loop -t iso9660 /home/test/mydisk.iso /mnt/vcdrom  #光盘镜像文件的挂载
+mount -t ntfs /dev/sdc1 /mnt/usbhd1  #移动硬盘的挂载
+mount -t ntfs -o iocharset=cp936 /dev/sdc1 /mnt/usbhd1    # 移动硬盘的挂载，文件名为汉字可以用这个命令
+mount -t vfat /dev/sdd1 /mnt/usb   #U盘的挂载
+mount –o username=admin,password=123,iocharset=utf8//IP/c$ /mnt/samba    #Windows文件共享的挂载 admin和123 是Windows主机的用户名和密码，c$是这台计算机的一个磁盘共享名
+ 【fdisk】
+fdisk -l             # 显示当前全部分区
+fdisk -lu            # 显示每块scsi硬盘的分区情况
+fdisk -l  /dev/sda   # 观察实际硬盘使用情形
+fdisk  /dev/sda     # 进入分割硬盘模式
+ 【netstat】
+netstat -a                                 # 列出所有的端口
+netstat -at                                # 列出所有tcp端口
+netstat -s                                 # 显示网络统计信息
+netstat -lt                                # 显示监听的tcp的端口
+netstat -n                                # 显示所有已建立的有效链接
+netstat -ie                               # 等同于ifconfig
+ netstat -apu                             # 显示UDP端口的使用情况
+netstat -nat | grep ESTABLISHED | wc -l   # 当前并发的连接数
+netstat -atulnp | grep mysql             # 查找mysql的端口号
+netstat -lx                              # 列出所有处于监听状态的unix 端口
+netstat -anpt | grep ':80'                 # 找出运行在指定端口的进程
+netstat -ap | grep ssh                    # 找出程序运行的端口
+netstat -nat | grep -i "80" | wc -l          # 查看80端口的连接数
+netstat -n | awk '/^tcp/ {++S[$NF]} END {for(a in S) print a, S[a]}' # 查看并发请求数及其TCP连接
+netstat -np | grep SYN_REC | sort –u   # 列出所有包含的IP地址而不仅仅是计数
+ 【ifconfig】
+ifconfig eth0 up                                  # 启动网卡eth0 
+ ifconfig eth0 down                               # 关闭网卡eth0
+ ifconfig eth0 add 33ffe:3240:800:1005::2/64        # 为网卡eth0配置IPv6地址
+ifconfig eth0 add 33ffe:3240:800:1005::2/64        # 为网卡eth0删除IPv6地址
+ifconfig eth0 hw ether 00:AA:BB:CC:DD:EE          # 用ifconfig修改MAC地址
+ifconfig eth0 192.168.120.56                        # 为网卡eth0配置IP地址:192.168.120.56
+ ifconfig eth0 192.168.120.56 netmask 255.255.255.0  # 配IP，并加上子掩码
+ifconfig eth0 192.168.120.56 netmask 255.255.255.0 broadcast 192.168.120.255 # 再加广播包
+ifconfig eth0 arp                                   # 开启网卡eth0的arp协议
+ifconfig eth0 -arp                                  # 关闭网卡eth0的arp协议
+ifconfig eth0 mtu 1500                          # 设置能通过的最大数据包大小为1500 bytes
+【date】
+date --date 08:42:00     #设定并显示时间
+date '+%c' --date 08:45:00  #设定并显示时间
+date –set="20151225 09:17:00”  #设定并显示时间
+date              # 输出: Wed Dec 9 10:00:00 CST 2015
+ date '+%c'        # 输出: Wed Dec 9 10:00:00 2015
+ date -I            # 输出: 2015-12-09
+ date '+%D'       # 输出: 12/09/15
+ date '+%x'        # 输出: 12/09/15
+ date '+%T'        # 输出: 10:00:00
+ date '+%X'        # 输出: 10:00:00
+ date '+%T%n%D'   # 显示时间后跳行，再显示目前日期
+date '+%B %d'      # December 09
+ date -d 'dec 9 -2 weeks'    # 相比12月9日两周前的时间
+date -u                    # 以UTC形式显示日期和时间
+date +%Y%m%d                # 显示前天年月日 
+date -d "+1 day" +%Y%m%d    # 显示前一天的日期 
+date -d "-1 day" +%Y%m%d     # 显示后一天的日期 
+date -d "-1 month" +%Y%m%d  # 显示上一月的日期 
+date -d "+1 month" +%Y%m%d  # 显示下一月的日期 
+date -d "-1 year" +%Y%m%d     # 显示前一年的日期 
+date -d "+1 year" +%Y%m%d    # 显示下一年的日期
+date -d '30 days ago'            # 显示30天前日期
+date -d next-month +%Y%m     # 显示距今一个月的时间
+date -s            # 设置当前时间，只有root权限才能设置，其他只能查看 
+date -s 20151223  # 设置成20151223，这样会把具体时间设置成空00:00:00 
+ date -s 01:01:01   # 设置具体时间，不会对日期做更改 
+date -s "01:01:01 2015-12-23"  # 这样可以设置全部时间 
+date -s "01:01:01 20151223"   # 这样可以设置全部时间 
+date -s "2012-05-23 01:01:01"  # 这样可以设置全部时间 
+date -s "20120523 01:01:01"    # 这样可以设置全部时间
+date -r install.log   # 显示文件最后修改时间
+ 【shutdown】
+shutdown -h now                          #  马上关机
+shutdown -h 30                            # 30分钟后关机
+shutdown -r 10:30 &                        # 10点30分准时重启，并放后台执行
+shutdown +5 "System will be shutdown after 5 minutes"    # 无参默认关机
+shutdown -k now "System will be shutdown"   # 仅告警不关机
+shutdown -rf now                             # 重启时不进行磁盘检测，主要是加快开机速度
+ 【uname】
+uname -a           # 显示系统完整信息
+uname -m          #  显示硬件名称(machine)
+ uname -n           # 显示网络节点名(nodename)
+ uname -r           # 显示内核发行版本(release)
+ uname -s           # 显示内核名称
+uname -v           # 显示内核版本
+uname -i           # 显示硬件平台
+uname -o          # 显示操作系统
+uname -p          # 显示处理器类型
+ 【sudo】
+sudo -u root halt           # 暂时借用root账号管理员权限，执行关机操作
+sudo yum install package   # 也可以不用-u参数，效果跟上面等价
+sudo su - root              # 针对有sudo而无su权限, -表示继承root的环境变量
+ 【history】
+history                      # 常用用法，显示历史命令
+history 200 | more           # 以分页方式显示前200条命令，一般会输出1000条
+history | tail -3              # 显示最后3条命令
+!!                           # 执行上一条命令
+!980                        # 执行history显示的第980条命令
+!top                        # 执行最后一条命令以top开头的命令
+!-1                         # 执行最后一条命令
+!?os_setup?                 # 执行包含os_setup的命令
+history -c                   # 清除目前shell中所有历史命令
+history -w                  # 一般不包含当前会话，除非强制将当前命令写入~/.bash_history
+ history -w & cp ~/.bash_history history.txt  # 保留在另一个文件中
+ 【ethtool】
+ethtool eth0                             # 查询eth0网口基本设置, grep Speed可看到网速
+ethtool -i eth0                                  # 查询eth0网口的相关信息, 网卡驱动等信息
+ethtool -d eth0                                 # 查询eth0网口注册信息
+ethtool -r eth0                                  # 重置eth0网口到自适应模式
+ethtool -S eth0                                  # 查询eth0网口收发包统计, 收发包是否出错
+ethtool -s eth0 speed 10 duplex full autoneg on  # 设置网口速率10M、全双工、自协商
+ethtool -s eth1 autoneg off;ethtool eth1          # 关闭网卡的自动协商并且查看修改结果
+ethtool -t eth0 [offline|online]                    # 适配器在线或离线自测试
+ethtool -p eth0                       # 查看相应设备名称对应的设备位置，通过灯闪烁来定位
+ 【tcpdump】
+tcpdump                                # 显示tcp包信息
+tcpdum -c 10 -q                         # 精简模式下显示10个包
+tcpdump -i bond0                     # 监听某个网卡
+tcpdump udp port 123                # 截取对本机的udp 123端口进行监视的数据包
+tcpdump host 192.168.0.1             # 显示和主机192.168.0.1通信的数据包
+tcpdump -n -i eth0 host 192.168.0.1 and 192.168.0.2    # 截取两台主机之间的数据
+tcpdump -n -i eth0 dst 192.168.0.1 or 192.168.0.2       # 截取进入两台主机的数据
+tcpdump host 192.168.0.1 and /(192.168.0.2 or 192.168.0.3 /)  # 截取主机1与主机2或3之间的通信包
+tcpdump ip host 192.168.0.1 and ! 192.168.0.2  # 截取主机192.168.0.1除了和主机192.168.0.2之外所有主机通信的ip包
+tcpdump tcp port 23 host 192.168.0.1  # 截取主机192.168.0.1接收或发出的telnet包
+tcpdump -i eth0 host ! 192.168.0.1 and ! 192.168.0.2 and dst port 80 # 截获除了主机1、2外访问本机http端口的数据包
+tcpdump tcp -i eth1 -t -s0 -c 100 and dst port ! 22 and src net 192.168.1.0/24 -w ./target.cap
+ (1) ip 、tcp、udp、icmp这些选项等都要放到第一个参数的位置，用来过滤数据报的类型
+(2) -i eth1 : 只抓经过网口eth1的包
+(3) -t : 不显示时间戳
+(4) -s 0 : 抓取数据包时默认抓取长度为68字节。加上-s 0 后可以抓到完整的数据包
+(5) -c 100 : 只抓取100个数据包
+(6) dst port ! 22 : 不抓取目标端口是22的数据包
+(7) src net 192.168.1.0/24 : 数据包的源网络地址为192.168.1.0/24
+ (8) -w ./target.cap : 保存成cap文件，方便用wireshark工具进行分析
+ 【passwd】
+passwd                        # 不带用户名的话，则为更改root本身的密码
+passwd guest                  # 更改guest账号的密码
+passwd -x 100 -n 30  admin    # 设置密码的最小与最大有效天数
+passwd -x 100 -n 30  admin    # 设置密码的最小与最大有效天数
+passwd admin -w 7             # admin密码生效前7天告警
+passwd -i 10 test               # 设置test账号密码过期10天后，账户失效
+passwd -d test                  # 则为删除test账号的密码
+passwd -l test                   # 锁住test账号
+passwd -S admin                # 显示账户状态信息，注: 阵列passwd无该参数
+passwd -aS                     # 显示所有用户的密码信息，一般与-S一起使用
+ 【yum】 
+yum install                  # 全部安装 
+yum install package1        # 安装指定的安装包package1 
+ yum groupinsall group1      # 安装程序组group1
+ yum update                  # 全部更新 
+yum update package1         # 更新指定程序包package1 
+ yum check-update            # 检查可更新的程序 
+yum upgrade package1        # 升级指定程序包package1 
+ yum groupupdate group1      # 升级程序组group1
+ yum info package1           # 显示安装包信息package1 
+ yum list                      # 显示所有已经安装和可以安装的程序包 
+yum list package1            # 显示指定程序包安装情况package1 
+ yum groupinfo group1        # 显示程序组group1信息
+yum search string             # 根据关键字string查找安装包
+yum remove | erase package1    # 删除程序包package1 
+ yum groupremove group1       # 删除程序组group1 
+ yum deplist package1            # 查看程序package1依赖情况
+yum clean packages             # 清除缓存目录下的软件包 
+yum clean headers              # 清除缓存目录下的 
+headers yum clean oldheaders   # 清除缓存目录下旧的 headers
+【set】
+set                                # 显示环境变量
+set -o                              # 查看当前设置情况
+set -o vi                           # 打开vi选项
+set +o vi                           # 关闭vi选项
+set PATH="/bin:/usr/bin:/usr/sbin"  # 直接设置变量
+ 【export】
+export -p                                  # 列出当前Shell的变量值
+export WEEK=7                            # 定义环境变量并赋值
+export $PATH=$PATH:/usr/bin              # 用来设置路径变量，对所有子shell生效
+export -n WEEK; echo $WEEK               # 实际上未删除，只是不显示而已
+ 【echo】
+echo "Hello World"                           # 显示普通字符串，等价于$ echo Hello World
+ echo "\"Hello World\""                         # 显示转义字符
+echo "Today's date time is : `date`"              # 显示命令执行结果
+echo -e "Hello\nWorld"                         # -e开启转义, \n换行，如果是\c则是不换行
+echo -n "please input your name: "; read name; echo "Your name is:$name"
+ echo "PATH is $PATH"                           # 显示变量
+echo "127.0.0.1 www.test.com test" >> /etc/hosts # 尾部添加内容
+echo hello >&2                                 # shell脚本中常用，调试时防信息干扰
+echo *.sh                                     # 打印指定的文件类型，这个就类似于ls的功能了
+echo -e "\033[31mLinux\033[0m"              # 用-e参数，红色打印输出Linux
+ echo -e "\033[1m\033[41mLinux\033[0m"      # 粗体及红色背景打印Linux
+
+【tar】
+tar  -cvf /tmp/etc.tar  /etc  #压缩为tar文件
+tar  -zcvf /tmp/etc.tar.gz  /etc # 压缩为gz或tgz文件
+tar  -jcvf /tmp/etc.bar.bz2 /etc # 压缩为bz2文件
+tar -Zcvf/tmp/etc.tar.Z /etc    #压缩为Z文件
+rar  /tmp/etc.rar /etc   #需要下载rar for linux 压缩为rar文件
+zip  /tmp/etc.zip /etc   # 压缩为zip文件
+tar  -xzvf etc.tar     #解压tar文件
+tar  -zxvf /tmp/etc.tar.gz #解压gz或者tgz文件
+tar  -jxvf etc.bar.bz2   # 解压bz2文件
+tar  -Zxvf etc.tar.Z   # 解压Z文件
+unrar e etc.rar     # 解压rar文件
+unzip etc.zip   # 解压zip文件
+
+【tail】
+        tail-f/OSM/log/cur_debug/messages      # 监控messages文件尾部内容，默认10行
+        tail-n 20/OSM/log/cur_debug/messages   # 显示文件messeages最后20行
+        tail-n+10 2015.log                     # 从第10行开始显示2015.log文件的内容
+        【mkdir】
+        mkdir emptydir                  # 创建空目录文件
+        mkdir dir1 dir2 dir3 dir4       # 同时创建多个目录
+        mkdir-m 770 download           # 权限设置为u,g可读、写、执行，others无权访问
+        mkdir-p dir1/dir2/dir3         # 递归创建多个目录，若dir1不存在，必须加-p参数
+        mkdir-p/root/dir1/dir2/dir3   # 上例以相对路径，本例以绝对路径来创建目录
+        mkdir-m=r--dir1               # 创建并设置主，组，其他用户只只有读权限的目录
+        【rm】
+        rm-i file      # 在删除file文件时，先确认
+        rm-f*.c       # 强制删除所有后缀为.c的文件
+        rm-rf/test    # 强制递归删除/test目录下的所有子目录及文件
+        【mv】
+        mv 2014.log 2015.log                  # 文件重命名，也是最常用的,最好加i参数
+        mv-t/tmp 2013.log 2014.log 2015.log  # 将三个文件移动到/tmp，注意目标文件放前面
+        mv-v 2013.log 2014.log 2015.log/tmp  # 效果同上,显示详细执行过程
+        mv dir1 dir2             # 若dir2不存在，则将dir1命名；若已存在，则dir1下文件移动到dir2中
+        mv-b file1 file2          # 若file2存在，在改名前会先备份，备份的文件名为file2~
+        mv-u file1 file2            # file1比file2新则更新，否则更新失败
+        【cp】
+        cp~/.bash_history/tmp/history    # 拷贝文件到/tmp目录下，并重命名
+        cp/etc/file1/etc/file2/etc/file3.  #  多文件拷贝文件到当前目录
+        cp-r/etc/tmp                   # 递归复制
+        cp-a/var/log/wtmp wtmp_1       # 拷贝wtmp文件到本地，并保留所有属性
+        cp-s wtmp wtmp_slink             # 对wtmp文件建一个快捷方式
+        cp-l wtmp wtmp_hlink             #  建硬连接文件
+        cp-i/etc/passwd passwd          # 源文件存在，拷贝之前会先询问
+        cp-u~/.bashrc/tmp/bashrc     # 目标文件比源文件旧才更新，常用于shell脚本
+        【scp】
+        scp/home/permitdir/A.tgz admin@129.7.230.74:/home/permitdir/  #本地文件拷贝到远端
+        scp-r admin@129.7.230.74:/home/permitdir/ /tmp/    # 远端文件拷贝到本端
+        【chown】
+        chown-v admin install.log            # 将该文件的拥有者更改为admin
+        chown:qq/home/qq                 # 将qq目录的组更改为qq组
+        chown-R www:www/home/www/*   # 第一个www表示拥有者，第二个表示群组
+ 【chmod】
+chmod +x /script/*.sh           # 设置所有脚本具备可执行的权限
+chmod a+x file                  # 将file文件设置为都可读的权限
+chmod ug+w, o-w file1 file2     # 设置文件拥有者，群组可写权限，其他人不可写权限
+chmod 771 file                  # 用数字的方式来设置权限
+chmod ug=rwx, o=x file          # 和上面的效果一致
+chmod -R a+r *                  # 当前目录下的所有子目录与文件可供任何人读取
+chmod a-x file                   #  收回任何用户对file的执行权限
+chmod 4777 file                 # 设置用户ID，给属主，组，其他用户分配读、写和执行权限
+ 【sed】
+sed '/test/r file' example               # file里的内容被读进来，显示在与test匹配的行后面
+sed 's/test/mytest/g' example          # 在整行范围内把test替换为mytest
+ sed -n 's/^test/mytest/p' example      # 只打印那些行开头的test被替换成mytest的行
+sed 's/^Hi,/& Tom/' example           # 所有以Hi,开头的行都会被替换成Hi, Tom
+ sed '2d' file          # 删除file文件的第二行
+sed '2,$d' file        # 删除file文件从第二行到末尾的所有行
+sed '$d' file         # 删除file文件的最后一行
+sed '/test/d' file     # 删除file文件包含“test”的行
+sed -n '/test/,/check/p' example   # 打印test和check之间的行
+sed -n '5,/^test/p' example       # 打印从第五行开始到第一个包含以test开始的行之间的所有行
+sed -e '1,5d' -e 's/test/check/' example   #第一条命令删除1至5行，第二条命令用check替换test
+ sed -n '/test/w file' example   #在example中所有包含test的行都被写入file里
+sed '/test/a\insert' sed.txt  #在匹配test行后面增加一行insert
+ sed '/test/i\insert' sed.txt  #在匹配test行前面增加一行insert
+ sed '1,10y/abcde/ABCDE/' example  # 把1到10行内所有abcde转变为大写，注意，正则表达式元字符不能使用这个命令
+sed '/test/{ n; s/aa/bb/; }' example   #如果test被匹配，则移动到匹配行的下一行，替换这一行的aa，变为bb，并打印该行，然后继续
+sed -e '/test/h' -e '$G' example  # 任何包含test的行都被复制并追加到该文件的末尾
+sed -e '/test/h' -e '/check/x' example    # 把包含test与check的行互换
+ 【vi】进入编辑模式
+i，I      i：在光标所在处插入，I：行首插入
+a，A      a：从光标所在处下一字符插入， A：行尾插入
+o，O      o：从光标所在行的下一行插入新行  O：上一行插入新行
+ctrl+f    屏幕向下翻一页
+ctrl+b    屏幕向上翻一页
+0         移动到这一行的最前面字符处
+$         移动到这一行的最后面字符处
+G      移动到这个文档的最后一行
+10G       移动到这个文档的第十行
+gg        移动到这个文档的第一行，相当于1G
+ 10<enter> 光标向下移动十行
+/word     向光标之下寻找名为word的字符串
+ ？word    向光标之上寻找名为word的字符串
+n，N      n：重复前一个搜寻动作，N：反向进行前一个搜寻动作
+:10,20s/Tom/Jerry/g   在10至20行寻找Tom，并用Jerry替代
+:1,$s/Tom/Jerry/g     在第1行至最后一行寻找Tom，并用Jerry替代
+:1,$s/Tom/Jerry/gc    作用同上，取代前提示
+x，X      x：向后删除一个字符，X：向前删除一个字符
+10x       连续向后删除10个字符
+dd        删除光标所在的行
+10dd      删除光标向下的10行
+yy        复制光标所在的行
+10yy      复制光标所在向下10行
+p，P      p：将复制的内容向下粘贴，P：将复制的内容向上粘贴
+u         复原前一个动作
+ctrl+r    重复前一个动作
+:w        保存数据到文件中
+:q      离开vi/vim
+ :q!       强制离开，不保存修改
+:wq       保存离开
+:wq!      强制保存离开
+:set nu   显示行号
+:set nonu 取消行号
+:set autoindent 设置自动缩排，noautoindent为取消自动缩排
+:syntac (on|off) 根据语法显示颜色
+ 【cd】
+cd ..                # 返回上一层工作目录
+cd ~                # 返回当前用户的家目录, 等价于cd $HOME
+ cd                  # 也是返回当前用户的家目录，只是不带任何参数
+cd /var/spool/mail   # 切换工作目录到...
+cd ../../              # 进入上两层目录
+cd ../cur_debug/     # 切换到同级目录
+cd ~root            # 切换到root账号的家目录
+cd -                 # 切换到前一次工作目录
+ 【df】
+df -h              # 以可读的方式来显示文件系统的磁盘使用情况
+df --total -ah      # 显示最后输出各列的合计,-a会显示虚拟文件系统，其大小为0
+ df -t ext3 -t ext4   # 显示指定类型的磁盘的使用情况
+df -Th -x tmpfs     # 列出文件系统的类型，并排除tmpfs
+【ls】
+ls /bin        # 列出bin目录下所有子目录
+ll -h | less     # 分页方式详细列出了文件文件信息，ll相当于ls -l
+ ls -ltr *.sh     # 列出当前目录下所有的.sh文件，越新的排越后面
+ls -lR  /bin   # 列出bin目录下所有子目录及文件的详细信息
+ls -AF        # 列出当前目录下所有文件及目录，目录名称后加/，文件名后加*
+ls -l * | grep "^-" | wc -l  # 计算当前目录下的文件数量
+ls -lart                  # 按修改时间升序，并逆序排列
+ls -lact                  # 按创建时间升序，并逆序排列
+ls -lau                  # 按访问时间升序
+$ find . name *.sh | xargs ls - lart  # 查到后按访问时间升序排列
+$ ls --hide=*.py                 # 不列出.py结尾的文件，隐藏起来了
+$ ls -Slr                         # 按照文件大小反向输出文件
+$ ls -m                          # 所有文件名以逗号隔开，填满整行行宽，导成csv文件有用
+$ ls -l /bin | grep "^d"           # 列出子目录的详细情况
+$ ls -F /bin | grep /$              # 列出/bin目录下的子目录
+$ find $PWD | xargs ls -ld         # 递归列出当前目录下的所有文件的绝对路径
+$ find $PWD -maxdepth 1 | xargs ls -ld # 区别上例，对目录不递归
+$ ls -tl --time-style=full-iso            # 指定文件时间输出格式
+ 【pwd】
+pwd           # 不加参数，最常用用法，显示完整工作目录路径
+pwd -P        # 显示真实目录路径，而非连接路径 
+pwd -L        # 若有连接路径，则显示连接路径
+ 【mount】
+mount -a                               # 挂载所有在/etc/fstab, /etc/mtab两个配置中的内容
+mount -o remount,rw /dev/sda1         # 重新加载/dev/sda1为可读写权限
+mount -o loop -t iso9660 /home/test/mydisk.iso /mnt/vcdrom  #光盘镜像文件的挂载
+mount -t ntfs /dev/sdc1 /mnt/usbhd1  #移动硬盘的挂载
+mount -t ntfs -o iocharset=cp936 /dev/sdc1 /mnt/usbhd1    # 移动硬盘的挂载，文件名为汉字可以用这个命令
+mount -t vfat /dev/sdd1 /mnt/usb   #U盘的挂载
+mount –o username=admin,password=123,iocharset=utf8//IP/c$ /mnt/samba    #Windows文件共享的挂载 admin和123 是Windows主机的用户名和密码，c$是这台计算机的一个磁盘共享名
+ 【fdisk】
+fdisk -l             # 显示当前全部分区
+fdisk -lu            # 显示每块scsi硬盘的分区情况
+fdisk -l  /dev/sda   # 观察实际硬盘使用情形
+fdisk  /dev/sda     # 进入分割硬盘模式
+ 【netstat】
+netstat -a                                 # 列出所有的端口
+netstat -at                                # 列出所有tcp端口
+netstat -s                                 # 显示网络统计信息
+netstat -lt                                # 显示监听的tcp的端口
+netstat -n                                # 显示所有已建立的有效链接
+netstat -ie                               # 等同于ifconfig
+ netstat -apu                             # 显示UDP端口的使用情况
+netstat -nat | grep ESTABLISHED | wc -l   # 当前并发的连接数
+netstat -atulnp | grep mysql             # 查找mysql的端口号
+netstat -lx                              # 列出所有处于监听状态的unix 端口
+netstat -anpt | grep ':80'                 # 找出运行在指定端口的进程
+netstat -ap | grep ssh                    # 找出程序运行的端口
+netstat -nat | grep -i "80" | wc -l          # 查看80端口的连接数
+netstat -n | awk '/^tcp/ {++S[$NF]} END {for(a in S) print a, S[a]}' # 查看并发请求数及其TCP连接
+netstat -np | grep SYN_REC | sort –u   # 列出所有包含的IP地址而不仅仅是计数
+ 【ifconfig】
+ifconfig eth0 up                                  # 启动网卡eth0 
+ ifconfig eth0 down                               # 关闭网卡eth0
+ ifconfig eth0 add 33ffe:3240:800:1005::2/64        # 为网卡eth0配置IPv6地址
+ifconfig eth0 add 33ffe:3240:800:1005::2/64        # 为网卡eth0删除IPv6地址
+ifconfig eth0 hw ether 00:AA:BB:CC:DD:EE          # 用ifconfig修改MAC地址
+ifconfig eth0 192.168.120.56                        # 为网卡eth0配置IP地址:192.168.120.56
+ ifconfig eth0 192.168.120.56 netmask 255.255.255.0  # 配IP，并加上子掩码
+ifconfig eth0 192.168.120.56 netmask 255.255.255.0 broadcast 192.168.120.255 # 再加广播包
+ifconfig eth0 arp                                   # 开启网卡eth0的arp协议
+ifconfig eth0 -arp                                  # 关闭网卡eth0的arp协议
+ifconfig eth0 mtu 1500                          # 设置能通过的最大数据包大小为1500 bytes
+【date】
+date --date 08:42:00     #设定并显示时间
+date '+%c' --date 08:45:00  #设定并显示时间
+date –set="20151225 09:17:00”  #设定并显示时间
+date              # 输出: Wed Dec 9 10:00:00 CST 2015
+ date '+%c'        # 输出: Wed Dec 9 10:00:00 2015
+ date -I            # 输出: 2015-12-09
+ date '+%D'       # 输出: 12/09/15
+ date '+%x'        # 输出: 12/09/15
+ date '+%T'        # 输出: 10:00:00
+ date '+%X'        # 输出: 10:00:00
+ date '+%T%n%D'   # 显示时间后跳行，再显示目前日期
+date '+%B %d'      # December 09
+ date -d 'dec 9 -2 weeks'    # 相比12月9日两周前的时间
+date -u                    # 以UTC形式显示日期和时间
+date +%Y%m%d                # 显示前天年月日 
+date -d "+1 day" +%Y%m%d    # 显示前一天的日期 
+date -d "-1 day" +%Y%m%d     # 显示后一天的日期 
+date -d "-1 month" +%Y%m%d  # 显示上一月的日期 
+date -d "+1 month" +%Y%m%d  # 显示下一月的日期 
+date -d "-1 year" +%Y%m%d     # 显示前一年的日期 
+date -d "+1 year" +%Y%m%d    # 显示下一年的日期
+date -d '30 days ago'            # 显示30天前日期
+date -d next-month +%Y%m     # 显示距今一个月的时间
+date -s            # 设置当前时间，只有root权限才能设置，其他只能查看 
+date -s 20151223  # 设置成20151223，这样会把具体时间设置成空00:00:00 
+ date -s 01:01:01   # 设置具体时间，不会对日期做更改 
+date -s "01:01:01 2015-12-23"  # 这样可以设置全部时间 
+date -s "01:01:01 20151223"   # 这样可以设置全部时间 
+date -s "2012-05-23 01:01:01"  # 这样可以设置全部时间 
+date -s "20120523 01:01:01"    # 这样可以设置全部时间
+date -r install.log   # 显示文件最后修改时间
+ 【shutdown】
+shutdown -h now                          #  马上关机
+shutdown -h 30                            # 30分钟后关机
+shutdown -r 10:30 &                        # 10点30分准时重启，并放后台执行
+shutdown +5 "System will be shutdown after 5 minutes"    # 无参默认关机
+shutdown -k now "System will be shutdown"   # 仅告警不关机
+shutdown -rf now                             # 重启时不进行磁盘检测，主要是加快开机速度
+ 【uname】
+uname -a           # 显示系统完整信息
+uname -m          #  显示硬件名称(machine)
+ uname -n           # 显示网络节点名(nodename)
+ uname -r           # 显示内核发行版本(release)
+ uname -s           # 显示内核名称
+uname -v           # 显示内核版本
+uname -i           # 显示硬件平台
+uname -o          # 显示操作系统
+uname -p          # 显示处理器类型
+ 【sudo】
+sudo -u root halt           # 暂时借用root账号管理员权限，执行关机操作
+sudo yum install package   # 也可以不用-u参数，效果跟上面等价
+sudo su - root              # 针对有sudo而无su权限, -表示继承root的环境变量
+ 【history】
+history                      # 常用用法，显示历史命令
+history 200 | more           # 以分页方式显示前200条命令，一般会输出1000条
+history | tail -3              # 显示最后3条命令
+!!                           # 执行上一条命令
+!980                        # 执行history显示的第980条命令
+!top                        # 执行最后一条命令以top开头的命令
+!-1                         # 执行最后一条命令
+!?os_setup?                 # 执行包含os_setup的命令
+history -c                   # 清除目前shell中所有历史命令
+history -w                  # 一般不包含当前会话，除非强制将当前命令写入~/.bash_history
+ history -w & cp ~/.bash_history history.txt  # 保留在另一个文件中
+ 【ethtool】
+ethtool eth0                             # 查询eth0网口基本设置, grep Speed可看到网速
+ethtool -i eth0                                  # 查询eth0网口的相关信息, 网卡驱动等信息
+ethtool -d eth0                                 # 查询eth0网口注册信息
+ethtool -r eth0                                  # 重置eth0网口到自适应模式
+ethtool -S eth0                                  # 查询eth0网口收发包统计, 收发包是否出错
+ethtool -s eth0 speed 10 duplex full autoneg on  # 设置网口速率10M、全双工、自协商
+ethtool -s eth1 autoneg off;ethtool eth1          # 关闭网卡的自动协商并且查看修改结果
+ethtool -t eth0 [offline|online]                    # 适配器在线或离线自测试
+ethtool -p eth0                       # 查看相应设备名称对应的设备位置，通过灯闪烁来定位
+ 【tcpdump】
+tcpdump                                # 显示tcp包信息
+tcpdum -c 10 -q                         # 精简模式下显示10个包
+tcpdump -i bond0                     # 监听某个网卡
+tcpdump udp port 123                # 截取对本机的udp 123端口进行监视的数据包
+tcpdump host 192.168.0.1             # 显示和主机192.168.0.1通信的数据包
+tcpdump -n -i eth0 host 192.168.0.1 and 192.168.0.2    # 截取两台主机之间的数据
+tcpdump -n -i eth0 dst 192.168.0.1 or 192.168.0.2       # 截取进入两台主机的数据
+tcpdump host 192.168.0.1 and /(192.168.0.2 or 192.168.0.3 /)  # 截取主机1与主机2或3之间的通信包
+tcpdump ip host 192.168.0.1 and ! 192.168.0.2  # 截取主机192.168.0.1除了和主机192.168.0.2之外所有主机通信的ip包
+tcpdump tcp port 23 host 192.168.0.1  # 截取主机192.168.0.1接收或发出的telnet包
+tcpdump -i eth0 host ! 192.168.0.1 and ! 192.168.0.2 and dst port 80 # 截获除了主机1、2外访问本机http端口的数据包
+tcpdump tcp -i eth1 -t -s0 -c 100 and dst port ! 22 and src net 192.168.1.0/24 -w ./target.cap
+ (1) ip 、tcp、udp、icmp这些选项等都要放到第一个参数的位置，用来过滤数据报的类型
+(2) -i eth1 : 只抓经过网口eth1的包
+(3) -t : 不显示时间戳
+(4) -s 0 : 抓取数据包时默认抓取长度为68字节。加上-s 0 后可以抓到完整的数据包
+(5) -c 100 : 只抓取100个数据包
+(6) dst port ! 22 : 不抓取目标端口是22的数据包
+(7) src net 192.168.1.0/24 : 数据包的源网络地址为192.168.1.0/24
+ (8) -w ./target.cap : 保存成cap文件，方便用wireshark工具进行分析
+ 【passwd】
+passwd                        # 不带用户名的话，则为更改root本身的密码
+passwd guest                  # 更改guest账号的密码
+passwd -x 100 -n 30  admin    # 设置密码的最小与最大有效天数
+passwd -x 100 -n 30  admin    # 设置密码的最小与最大有效天数
+passwd admin -w 7             # admin密码生效前7天告警
+passwd -i 10 test               # 设置test账号密码过期10天后，账户失效
+passwd -d test                  # 则为删除test账号的密码
+passwd -l test                   # 锁住test账号
+passwd -S admin                # 显示账户状态信息，注: 阵列passwd无该参数
+passwd -aS                     # 显示所有用户的密码信息，一般与-S一起使用
+ 【yum】 
+yum install                  # 全部安装 
+yum install package1        # 安装指定的安装包package1 
+ yum groupinsall group1      # 安装程序组group1
+ yum update                  # 全部更新 
+yum update package1         # 更新指定程序包package1 
+ yum check-update            # 检查可更新的程序 
+yum upgrade package1        # 升级指定程序包package1 
+ yum groupupdate group1      # 升级程序组group1
+ yum info package1           # 显示安装包信息package1 
+ yum list                      # 显示所有已经安装和可以安装的程序包 
+yum list package1            # 显示指定程序包安装情况package1 
+ yum groupinfo group1        # 显示程序组group1信息
+yum search string             # 根据关键字string查找安装包
+yum remove | erase package1    # 删除程序包package1 
+ yum groupremove group1       # 删除程序组group1 
+ yum deplist package1            # 查看程序package1依赖情况
+yum clean packages             # 清除缓存目录下的软件包 
+yum clean headers              # 清除缓存目录下的 
+headers yum clean oldheaders   # 清除缓存目录下旧的 headers
+【set】
+set                                # 显示环境变量
+set -o                              # 查看当前设置情况
+set -o vi                           # 打开vi选项
+set +o vi                           # 关闭vi选项
+set PATH="/bin:/usr/bin:/usr/sbin"  # 直接设置变量
+ 【export】
+export -p                                  # 列出当前Shell的变量值
+export WEEK=7                            # 定义环境变量并赋值
+export $PATH=$PATH:/usr/bin              # 用来设置路径变量，对所有子shell生效
+export -n WEEK; echo $WEEK               # 实际上未删除，只是不显示而已
+ 【echo】
+echo "Hello World"                           # 显示普通字符串，等价于$ echo Hello World
+ echo "\"Hello World\""                         # 显示转义字符
+echo "Today's date time is : `date`"              # 显示命令执行结果
+echo -e "Hello\nWorld"                         # -e开启转义, \n换行，如果是\c则是不换行
+echo -n "please input your name: "; read name; echo "Your name is:$name"
+ echo "PATH is $PATH"                           # 显示变量
+echo "127.0.0.1 www.test.com test" >> /etc/hosts # 尾部添加内容
+echo hello >&2                                 # shell脚本中常用，调试时防信息干扰
+echo *.sh                                     # 打印指定的文件类型，这个就类似于ls的功能了
+echo -e "\033[31mLinux\033[0m"              # 用-e参数，红色打印输出Linux
+ echo -e "\033[1m\033[41mLinux\033[0m"      # 粗体及红色背景打印Linux
+
+【tar】
+tar  -cvf /tmp/etc.tar  /etc  #压缩为tar文件
+tar  -zcvf /tmp/etc.tar.gz  /etc # 压缩为gz或tgz文件
+tar  -jcvf /tmp/etc.bar.bz2 /etc # 压缩为bz2文件
+tar -Zcvf/tmp/etc.tar.Z /etc    #压缩为Z文件
+rar  /tmp/etc.rar /etc   #需要下载rar for linux 压缩为rar文件
+zip  /tmp/etc.zip /etc   # 压缩为zip文件
+tar  -xzvf etc.tar     #解压tar文件
+tar  -zxvf /tmp/etc.tar.gz #解压gz或者tgz文件
+tar  -jxvf etc.bar.bz2   # 解压bz2文件
+tar  -Zxvf etc.tar.Z   # 解压Z文件
+unrar e etc.rar     # 解压rar文件
+unzip etc.zip   # 解压zip文件
+
